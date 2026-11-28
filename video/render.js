@@ -6,7 +6,7 @@ const path = require('path');
   const [mode, out, ...rest] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.goto('file://' + path.resolve(__dirname, 'intro.html'));
+  await page.goto('file://' + path.resolve(__dirname, process.env.PAGE||'intro.html'));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   if (mode === 'preview') {

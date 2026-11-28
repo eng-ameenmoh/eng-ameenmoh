@@ -1,6 +1,7 @@
 # Synthesizes an original ambient-tech background track (no samples) -> music.wav
 import numpy as np, wave
-SR=44100; DUR=28.0; BPM=96; beat=60/BPM
+import sys
+SR=44100; DUR=float(sys.argv[1]) if len(sys.argv)>1 else 28.0; BPM=96; beat=60/BPM
 t=np.arange(int(SR*DUR))/SR; out=np.zeros_like(t); 
 def note(m): return 440*2**((m-69)/12)
 def env(n,a,r):  # attack/release envelope for n samples
@@ -27,14 +28,14 @@ while s<DUR-1.5:
     add(.06*sig,s); s+=beat/2; i+=1
 # kick + hat from 5.6s until 26s
 s=5.6
-while s<26:
+while s<DUR-2:
     n=int(.35*SR);tt=np.arange(n)/SR
     f=50+90*np.exp(-tt*30); kick=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)
     add(.32*kick,s)
     hn=int(.06*SR); h=np.random.default_rng(int(s*100)).standard_normal(hn); h=np.diff(h,prepend=0)*np.exp(-np.arange(hn)/SR*60)
     add(.03*h,s+beat/2); s+=beat
 # whooshes at scene changes
-for w in (5.3,11.0,17.0,22.8):
+for w in ([float(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else (5.3,11.0,17.0,22.8)):
     n=int(1.0*SR); x=np.random.default_rng(int(w*10)).standard_normal(n)
     x=np.convolve(x,np.ones(30)/30,'same'); e=np.sin(np.pi*np.arange(n)/n)**2
     add(.12*x*e,w-0.6)
@@ -42,5 +43,5 @@ for w in (5.3,11.0,17.0,22.8):
 out*=np.minimum(1,np.minimum(t/1.5,(DUR-t)/2.0)).clip(0,1)
 out=np.tanh(out*1.4); out/=np.abs(out).max()*1.12
 pcm=(out*32767).astype(np.int16); st=np.stack([pcm,pcm],1)
-with wave.open('music.wav','wb') as wf: wf.setnchannels(2);wf.setsampwidth(2);wf.setframerate(SR);wf.writeframes(st.tobytes())
+with wave.open(sys.argv[3] if len(sys.argv)>3 else "music.wav",'wb') as wf: wf.setnchannels(2);wf.setsampwidth(2);wf.setframerate(SR);wf.writeframes(st.tobytes())
 print('ok')
