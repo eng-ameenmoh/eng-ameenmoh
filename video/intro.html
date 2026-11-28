@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Ameen Intro</title>
+<link rel="stylesheet" href="assets/cairo.css">
+<style>
+  :root{
+    --bg:#0a1020; --bg2:#101a33; --amber:#ffc23d; --amber2:#ff8a1f;
+    --green:#3ddc97; --text:#f4f6fb; --muted:#9aa7c2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+  body{font-family:'Cairo',sans-serif;color:var(--text);position:relative}
+  .abs{position:absolute}
+  #bg{inset:0;background:radial-gradient(ellipse 90% 60% at 50% 35%,#16244a 0%,var(--bg) 70%)}
+  #circuit{inset:0}
+  #vignette{inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+  .center{left:0;right:0;text-align:center}
+
+  /* photo */
+  #photoWrap{left:50%;top:0;width:600px;height:600px;margin-left:-300px}
+  #ring{inset:-26px;border-radius:50%;
+        background:conic-gradient(from 0deg,var(--amber),var(--amber2),transparent 40%,var(--green),var(--amber));
+        filter:blur(1px)}
+  #ringMask{inset:-14px;border-radius:50%;background:var(--bg)}
+  #photo{inset:0;border-radius:50%;overflow:hidden;box-shadow:0 0 80px rgba(255,194,61,.35)}
+  #photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;transform:scale(1.25);transform-origin:50% 40%}
+
+  .h-xl{font-size:108px;font-weight:900;line-height:1.15}
+  .h-l{font-size:84px;font-weight:900;line-height:1.2}
+  .h-m{font-size:56px;font-weight:700}
+  .en{font-size:40px;font-weight:700;letter-spacing:6px;color:var(--amber);direction:ltr}
+  .muted{color:var(--muted)}
+  .grad{background:linear-gradient(90deg,var(--amber2),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .gradG{background:linear-gradient(90deg,#2bb67d,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .card{left:90px;right:90px;height:220px;border-radius:36px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+        border:2px solid rgba(255,194,61,.25);display:flex;align-items:center;gap:44px;padding:0 54px}
+  .card .ic{width:130px;height:130px;flex:none;border-radius:30px;background:rgba(255,194,61,.12);display:flex;align-items:center;justify-content:center}
+  .card .t{font-size:52px;font-weight:700;line-height:1.3}
+  .bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--amber2),var(--amber))}
+</style>
+</head>
+<body>
+<div id="bg" class="abs"></div>
+<svg id="circuit" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+
+<!-- Scene 2: waveform -->
+<svg id="wave" class="abs" width="1080" height="400" style="left:0;top:1380px" viewBox="0 0 1080 400"></svg>
+<!-- Scene 3: factory / conveyor -->
+<svg id="factory" class="abs" width="1080" height="700" style="left:0;top:1100px" viewBox="0 0 1080 700"></svg>
+
+<div id="photoWrap" class="abs">
+  <div id="ring" class="abs"></div>
+  <div id="ringMask" class="abs"></div>
+  <div id="photo" class="abs"><img src="assets/photo.jpg"></div>
+</div>
+
+<!-- Scene 1 -->
+<div id="s1a" class="abs center h-m muted" style="top:1130px">مرحباً، أنا</div>
+<div id="s1b" class="abs center h-xl" style="top:1220px">م. أمين <span class="grad">أبومنديل</span></div>
+<div id="s1c" class="abs center en" style="top:1400px">ENG. AMEEN ABU MANDEEL</div>
+
+<!-- Scene 2 -->
+<div id="s2bolt" class="abs" style="left:440px;top:720px;width:200px;height:200px">
+  <svg viewBox="0 0 100 100" width="200" height="200"><defs><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient></defs>
+  <path d="M58 4 L18 56 H46 L38 96 L82 40 H54 Z" fill="url(#gb)"/></svg>
+</div>
+<div id="s2a" class="abs center h-xl" style="top:980px"><span class="grad">مهندس كهرباء</span></div>
+<div id="s2b" class="abs center en" style="top:1150px">ELECTRICAL ENGINEER</div>
+<div id="s2c" class="abs center h-m muted" style="top:1240px">الطاقة هي قلب كل خط إنتاج</div>
+
+<!-- Scene 3 -->
+<div id="s3a" class="abs center h-m muted" style="top:640px">أعمل في قطاع</div>
+<div id="s3b" class="abs center h-xl" style="top:730px"><span class="gradG">تصنيع الغذاء</span></div>
+<div id="s3c" class="abs center en" style="top:900px;color:var(--green)">FOOD MANUFACTURING</div>
+
+<!-- Scene 4 -->
+<div id="s4h" class="abs center h-l" style="top:520px">ماذا <span class="grad">أقدّم؟</span></div>
+<div id="s4bar" class="abs bar" style="left:440px;width:200px;top:650px"></div>
+<div id="c1" class="abs card" style="top:760px">
+  <div class="ic"><svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+  <div class="t">أنظمة الطاقة<br><span class="muted" style="font-size:40px;font-weight:400">التوزيع والتمديدات الكهربائية</span></div>
+</div>
+<div id="c2" class="abs card" style="top:1020px">
+  <div class="ic"><svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div>
+  <div class="t">خطوط الإنتاج<br><span class="muted" style="font-size:40px;font-weight:400">تشغيل وصيانة المعدات</span></div>
+</div>
+<div id="c3" class="abs card" style="top:1280px">
+  <div class="ic"><svg viewBox="0 0 24 24" width="80" height="80" fill="none" stroke="#ffc23d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></div>
+  <div class="t">الأتمتة والتحكم<br><span class="muted" style="font-size:40px;font-weight:400">PLC وأنظمة التحكم الذكية</span></div>
+</div>
+
+<!-- Scene 5 -->
+<div id="s5a" class="abs center h-l" style="top:1080px">م. أمين <span class="grad">أبومنديل</span></div>
+<div id="s5b" class="abs center en" style="top:1220px">ELECTRICAL ENGINEER · FOOD INDUSTRY</div>
+<div id="s5bar" class="abs bar" style="left:340px;width:400px;top:1320px"></div>
+<div id="s5c" class="abs center h-m" style="top:1380px">طاقة موثوقة… <span class="gradG">لإنتاج لا يتوقف</span></div>
+
+<div id="vignette" class="abs"></div>
+<div id="fade" class="abs" style="inset:0;background:#000;opacity:0"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog = (t,a,b)=>clamp((t-a)/(b-a));
+const easeOut = x=>1-Math.pow(1-x,3);
+const easeInOut = x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const backOut = x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,x)=>a+(b-a)*x;
+// fade window: in over [a,a+d], out over [b-d,b]
+const win=(t,a,b,d=.5)=>Math.min(prog(t,a,a+d),1-prog(t,b-d,b));
+function set(el,o,tx=0,ty=0,s=1,extra=''){el.style.opacity=o;el.style.transform=`translate(${tx}px,${ty}px) scale(${s}) ${extra}`;el.style.visibility=o<=0.001?'hidden':'visible'}
+function rise(id,t,a,b,dist=60){const o=win(t,a,b,.6);const e=easeOut(prog(t,a,a+.8));set($(id),o,0,(1-e)*dist)}
+
+/* ---------- circuit background (seeded) ---------- */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const NS='http://www.w3.org/2000/svg';
+const circ=$('circuit');const traces=[];
+for(let i=0;i<26;i++){
+  let x=Math.round(rnd()*18)*60,y=Math.round(rnd()*32)*60;let d=`M${x} ${y}`;
+  for(let k=0;k<4;k++){ if(rnd()<.5){x+= (rnd()<.5?-1:1)*Math.round(2+rnd()*5)*60}else{y+=(rnd()<.5?-1:1)*Math.round(2+rnd()*5)*60}
+    if(rnd()<.4){const s=60*(rnd()<.5?-1:1);x+=s;y+=60} d+=` L${x} ${y}`}
+  const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');
+  p.setAttribute('stroke',i%3==0?'#3ddc97':'#ffc23d');p.setAttribute('stroke-width','2.5');p.setAttribute('stroke-linejoin','round');
+  circ.appendChild(p);const L=p.getTotalLength();p.style.strokeDasharray=L;
+  const dot=document.createElementNS(NS,'circle');dot.setAttribute('r','7');dot.setAttribute('fill',i%3==0?'#3ddc97':'#ffd76a');
+  dot.style.filter='drop-shadow(0 0 8px #ffc23d)';circ.appendChild(dot);
+  const end=document.createElementNS(NS,'circle');end.setAttribute('r','8');end.setAttribute('fill','none');end.setAttribute('stroke-width','2.5');
+  end.setAttribute('stroke',i%3==0?'#3ddc97':'#ffc23d');const pt=p.getPointAtLength(L);end.setAttribute('cx',pt.x);end.setAttribute('cy',pt.y);circ.appendChild(end);
+  traces.push({p,dot,end,L,delay:rnd()*2.5,speed:.15+rnd()*.25,ph:rnd()});
+}
+function drawCircuit(t){
+  for(const tr of traces){
+    const r=easeInOut(prog(t,tr.delay,tr.delay+2.2));
+    tr.p.style.strokeDashoffset=tr.L*(1-r);tr.p.style.opacity=.16;tr.end.style.opacity=.25*r;
+    const u=((t*tr.speed+tr.ph)%1);const pt=tr.p.getPointAtLength(u*tr.L);
+    tr.dot.setAttribute('cx',pt.x);tr.dot.setAttribute('cy',pt.y);tr.dot.style.opacity=r>.99?.75*Math.sin(Math.PI*u):0;
+  }
+}
+
+/* ---------- waveform ---------- */
+const wave=$('wave');const wpaths=[];
+['#ffc23d','#ff8a1f','#3ddc97'].forEach((c,i)=>{const p=document.createElementNS(NS,'path');p.setAttribute('fill','none');p.setAttribute('stroke',c);
+  p.setAttribute('stroke-width',i==0?6:3);p.style.opacity=i==0?1:.55;p.style.filter=`drop-shadow(0 0 10px ${c})`;wave.appendChild(p);wpaths.push(p)});
+function drawWave(t,amp){
+  wpaths.forEach((p,i)=>{let d='';for(let x=0;x<=1080;x+=8){const y=200+amp*(110-i*20)*Math.sin(x/1080*Math.PI*2*(2+i*.5)-t*4+i*2.1)*Math.sin(Math.PI*x/1080);d+=(x?'L':'M')+x+' '+y.toFixed(1)}p.setAttribute('d',d)});
+}
+
+/* ---------- factory / conveyor ---------- */
+const F=$('factory');
+F.innerHTML=`
+ <g id="gear1" ><path fill="#2a3a63" d="${gearPath(0,0,95,70,12)}"/><circle r="30" fill="#0a1020"/></g>
+ <g id="gear2"><path fill="#3ddc97" opacity=".8" d="${gearPath(0,0,62,46,10)}"/><circle r="20" fill="#0a1020"/></g>
+ <rect x="40" y="420" width="1000" height="30" rx="15" fill="#2a3a63"/>
+ <rect x="40" y="460" width="1000" height="14" rx="7" fill="#1a2648"/>
+ <g id="rollers"></g><g id="items"></g>
+ <g fill="#2a3a63"><rect x="120" y="474" width="22" height="160"/><rect x="938" y="474" width="22" height="160"/></g>`;
+function gearPath(cx,cy,R,r,n){let d='';for(let i=0;i<n;i++){const a=i/n*2*Math.PI,s=Math.PI/n;
+  const pts=[[r,a-s*.9],[R,a-s*.45],[R,a+s*.45],[r,a+s*.9]];pts.forEach(([rr,aa],k)=>{d+=(i==0&&k==0?'M':'L')+(cx+rr*Math.cos(aa)).toFixed(1)+' '+(cy+rr*Math.sin(aa)).toFixed(1)})}return d+'Z'}
+const items=F.querySelector('#items');const rollers=F.querySelector('#rollers');
+for(let i=0;i<12;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('cy',435);c.setAttribute('r',9);c.setAttribute('fill','#0a1020');rollers.appendChild(c)}
+const kinds=[];for(let i=0;i<6;i++){const g=document.createElementNS(NS,'g');
+  if(i%2==0){ // jar/can
+    g.innerHTML='<rect x="-45" y="-120" width="90" height="120" rx="14" fill="#ffc23d"/><rect x="-45" y="-80" width="90" height="40" fill="#ff8a1f"/><rect x="-36" y="-136" width="72" height="20" rx="6" fill="#9aa7c2"/>';
+  }else{ // box
+    g.innerHTML='<rect x="-60" y="-100" width="120" height="100" rx="10" fill="#3ddc97"/><path d="M-60 -60 H60" stroke="#0a1020" stroke-width="6" opacity=".35"/><circle cx="0" cy="-30" r="14" fill="#0a1020" opacity=".3"/>';
+  }items.appendChild(g);kinds.push(g)}
+function drawFactory(t){
+  F.querySelector('#gear1').setAttribute('transform',`translate(900 130) rotate(${t*40})`);
+  F.querySelector('#gear2').setAttribute('transform',`translate(770 215) rotate(${-t*40*95/62+8})`);
+  [...rollers.children].forEach((c,i)=>{c.setAttribute('cx',80+i*84)});
+  kinds.forEach((g,i)=>{const span=1200;let x=((t*150+i*200)%span)-80;const o=clamp(Math.min((x+40)/80,(1060-x)/80));g.setAttribute('transform',`translate(${x} 420)`);g.style.opacity=o});
+}
+
+/* ---------- master timeline ---------- */
+const DUR=28;
+function render(t){
+  drawCircuit(t);
+  // photo: S1 big center -> S2/S3 hidden-ish top -> S5 back
+  const pw=$('photoWrap');
+  let py,ps,po;
+  const intro=backOut(prog(t,.3,1.6));
+  if(t<5.2){py=420;ps=lerp(.6,1,intro);po=prog(t,.3,1.0)}
+  else if(t<17){const m=easeInOut(prog(t,5.2,6.0));py=lerp(420,170,m);ps=lerp(1,.62,m);po=1-easeInOut(prog(t,16.2,17))}
+  else if(t<22.6){po=0;py=170;ps=.62}
+  else {const m=easeOut(prog(t,22.6,23.8));py=lerp(250,330,m);ps=lerp(.7,.95,m);po=m}
+  // in scene 3/4 hide photo smoothly while S4 cards shown
+  pw.style.top=py+'px';pw.style.opacity=po;pw.style.transform=`scale(${ps})`;
+  $('ring').style.transform=`rotate(${t*60}deg)`;
+
+  // Scene 1  (0 – 5.4)
+  rise('s1a',t,1.2,5.4);rise('s1b',t,1.7,5.4);rise('s1c',t,2.4,5.4);
+  // Scene 2  (5.6 – 11)
+  { const o=win(t,5.8,11,.5);const e=backOut(prog(t,5.8,6.6));set($('s2bolt'),o,0,0,lerp(.3,1,e),`rotate(${(1-e)*-25}deg)`);
+    // flicker
+    if(t>5.8&&t<6.6&&Math.floor(t*30)%3==0)$('s2bolt').style.opacity=o*.4; }
+  rise('s2a',t,6.2,11);rise('s2b',t,6.6,11);rise('s2c',t,7.4,11);
+  { const a=win(t,6.0,11,.8);$('wave').style.opacity=a;drawWave(t,a); }
+  // Scene 3  (11.2 – 17)
+  rise('s3a',t,11.4,17);rise('s3b',t,11.8,17);rise('s3c',t,12.3,17);
+  { const o=win(t,11.6,17,.7);$('factory').style.opacity=o;$('factory').style.transform=`translateY(${(1-easeOut(prog(t,11.6,12.6)))*80}px)`;drawFactory(t); }
+  // Scene 4  (17.2 – 23)
+  rise('s4h',t,17.3,22.6);
+  { const o=win(t,17.5,22.6,.5);const e=easeOut(prog(t,17.5,18.3));$('s4bar').style.opacity=o;$('s4bar').style.transform=`scaleX(${e})`; }
+  ['c1','c2','c3'].forEach((id,i)=>{const a=17.9+i*.45;const o=win(t,a,22.6,.5);const e=easeOut(prog(t,a,a+.8));set($(id),o,(1-e)*-260,0)});
+  // Scene 5  (23 – 28)
+  rise('s5a',t,23.4,30);rise('s5b',t,23.9,30);
+  { const e=easeOut(prog(t,24.3,25.1));$('s5bar').style.opacity=prog(t,24.3,24.5);$('s5bar').style.transform=`scaleX(${e})`; }
+  rise('s5c',t,24.8,30);
+  $('fade').style.opacity=Math.max(1-prog(t,0,.5), prog(t,DUR-1,DUR));
+}
+window.render=render;window.DUR=DUR;
+render(0);
+</script>
+</body>
+</html>
