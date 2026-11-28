@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Amin Talk</title>
+<link rel="stylesheet" href="assets/cairo.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1080px;height:1920px;overflow:clip;background:#0a1020;font-family:'Cairo',sans-serif;color:#fff}
+  .abs{position:absolute}
+  #photo{inset:0;background:url(assets/photo.jpg) center 30%/cover;transform-origin:50% 35%}
+  #shade{inset:0;background:linear-gradient(180deg,rgba(10,16,32,.0) 45%,rgba(10,16,32,.75) 68%,rgba(10,16,32,.96) 100%)}
+  #topshade{left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(10,16,32,.55),transparent)}
+  #cap{left:70px;right:70px;top:1380px;text-align:center;font-size:66px;font-weight:900;line-height:1.5;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+  #cap span{display:inline-block;margin:0 9px;transition:none}
+  #cap .hl{color:#ffc23d}
+  #lower{right:60px;top:1060px;padding:22px 40px;border-radius:24px;background:rgba(10,16,32,.85);border-right:10px solid #ffc23d}
+  #lower .n{font-size:58px;font-weight:900;line-height:1.2}
+  #lower .r{font-size:34px;color:#9aa7c2;font-weight:700}
+  #badge{left:60px;top:120px;width:250px;height:250px;border-radius:50%;border:6px solid #ffc23d;background:radial-gradient(circle at 50% 35%,#1d2c57,#0d162e);
+         display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,194,61,.45);direction:ltr}
+  #badge .b{font-size:70px;font-weight:900;line-height:1}
+  #badge .s{font-size:20px;letter-spacing:5px;color:#ffc23d;font-weight:700;margin-top:6px}
+  #tag{left:0;right:0;top:110px;text-align:center}
+  #tag div{display:inline-block;font-size:34px;font-weight:700;padding:10px 30px;border-radius:40px;background:rgba(61,220,151,.18);border:2px solid #3ddc97;color:#bff5dc}
+  #end{inset:0;background:#0a1020;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
+  #end .img{width:440px;height:440px;border-radius:50%;background:url(assets/photo.jpg) center 28%/170%;border:8px solid #ffc23d;box-shadow:0 0 80px rgba(255,194,61,.35)}
+  #end .n{font-size:84px;font-weight:900}
+  #end .r{font-size:38px;color:#ffc23d;font-weight:700;direction:ltr;letter-spacing:3px}
+  #end .li{display:inline-flex;align-items:center;gap:22px;direction:ltr;font-size:44px;font-weight:700;padding:18px 40px;border-radius:24px;background:#0a66c2;margin-top:20px}
+  #end .li b{background:#fff;color:#0a66c2;border-radius:10px;padding:0 12px}
+  #fade{inset:0;background:#000}
+</style>
+</head>
+<body>
+<div class="abs" style="inset:0;overflow:hidden"><div id="photo" class="abs"></div></div>
+<div id="topshade" class="abs"></div>
+<div id="shade" class="abs"></div>
+<div id="tag" class="abs"><div>دواجن فقيه · جدة</div></div>
+<div id="badge" class="abs"><div class="b">CMRP</div><div class="s">CERTIFIED</div></div>
+<div id="lower" class="abs"><div class="n">م. أمين أبومنديل</div><div class="r">مهندس كهرباء · CMRP®</div></div>
+<div id="cap" class="abs"></div>
+<div id="end" class="abs">
+  <div class="img"></div>
+  <div class="n">م. أمين أبومنديل</div>
+  <div class="r">ELECTRICAL ENGINEER · CMRP®</div>
+  <div class="li"><b>in</b> Amin.M Abu-Mandeel</div>
+  <div style="font-size:40px;color:#9aa7c2">تواصل معي على لينكدإن</div>
+</div>
+<div id="fade" class="abs"></div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a));
+const easeOut=x=>1-Math.pow(1-x,3);
+const backOut=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// Jordanian script, split into on-screen caption chunks. *word* = highlighted
+const CHUNKS=[
+ "مرحبا، أنا المهندس *أمين* *أبومنديل*",
+ "مهندس *كهربا*، وبشتغل بقطاع *تصنيع* *الغذاء*",
+ "بشركة *دواجن* *فقيه* بجدة",
+ "شغلي كلّه بدور حوالين إشي واحد:",
+ "إنه خطوط الإنتاج تضلّها *شغّالة*، بأمان وبكفاءة، وما توقف",
+ "تخصّصي هو *الصيانة* *الوقائية*",
+ "يعني إحنا ما بنستنّى العطل لحتى يصير…",
+ "لأ، *بنتوقّعه* *وبنمنعه* قبل ما يوقّف الشغل",
+ "وعشان أقوّي خبرتي، أخذت شهادة *CMRP*",
+ "شهادة المحترف المعتمد *بالصيانة* *والموثوقية*",
+ "أنا مقتنع إنه المصنع الناجح هو اللي *ما* *بتسمع* *عن* *أعطاله*",
+ "لأنه في فريق ورا الكواليس شغّال بصمت",
+ "عشان يضلّ *كل* *إشي* *ماشي*",
+ "إذا إنت مهتم بالصيانة والموثوقية بالقطاع الصناعي",
+ "تواصل معي على *لينكدإن*… ويعطيكم العافية",
+];
+const WPS=2.3, START=1.0, GAP=.35;
+let t0=START;const SEG=CHUNKS.map(c=>{const words=c.split(' ');const d=Math.max(2.2,words.length/WPS+.9);const s={words,a:t0,b:t0+d};t0+=d+GAP;return s});
+const TALK_END=t0, DUR=TALK_END+5.5;
+const cap=$('cap');let cur=-1;
+const segOf=t=>SEG.findIndex(s=>t>=s.a-GAP/2&&t<s.b+GAP/2);
+function render(t){
+  // ken burns
+  const k=t/DUR;$('photo').style.transform=`scale(${1.04+0.12*k}) translateY(${-20*k}px)`;
+  // captions word-by-word
+  const i=segOf(t);
+  if(i!==cur){cur=i;cap.innerHTML=i<0?'':SEG[i].words.map(w=>w.startsWith('*')?`<span class="hl">${w.replace(/\*/g,'')}</span>`:`<span>${w}</span>`).join('')}
+  if(i>=0){const s=SEG[i];const per=(s.b-s.a-.6)/s.words.length;
+    [...cap.children].forEach((sp,j)=>{const p=easeOut(prog(t,s.a+j*per,s.a+j*per+.25));sp.style.opacity=.15+.85*p;sp.style.transform=`translateY(${(1-p)*14}px)`});
+    cap.style.opacity=Math.min(prog(t,s.a-.15,s.a+.1),1-prog(t,s.b,s.b+.2));}
+  // lower third: first 7s
+  { const a=1.2,b=8.5;const e=easeOut(prog(t,a,a+.7));const o=Math.min(prog(t,a,a+.4),1-prog(t,b-.5,b));$('lower').style.opacity=o;$('lower').style.transform=`translateX(${(1-e)*300}px)`;}
+  // company tag with chunk 2-3
+  { const s=SEG[1],e=SEG[2];const o=Math.min(prog(t,s.a,s.a+.4),1-prog(t,e.b,e.b+.4));$('tag').style.opacity=o;$('tag').style.transform=`translateY(${(1-easeOut(prog(t,s.a,s.a+.6)))*-40}px)`;}
+  // CMRP badge with chunks 8-9
+  { const s=SEG[8],e=SEG[9];const p=backOut(prog(t,s.a+.6,s.a+1.4));const o=Math.min(prog(t,s.a+.6,s.a+.9),1-prog(t,e.b,e.b+.4));
+    $('badge').style.opacity=o;$('badge').style.transform=`scale(${.3+.7*p}) rotate(${(1-p)*-80}deg)`;}
+  // end card
+  { const o=easeOut(prog(t,TALK_END+.2,TALK_END+1.0));$('end').style.opacity=o;$('end').style.visibility=o>0?'visible':'hidden';
+    [...$('end').children].forEach((c,j)=>{const p=easeOut(prog(t,TALK_END+.5+j*.3,TALK_END+1.2+j*.3));c.style.opacity=p;c.style.transform=`translateY(${(1-p)*40}px)`});}
+  $('fade').style.opacity=Math.max(1-prog(t,0,.6),prog(t,DUR-1,DUR));
+}
+window.render=render;window.DUR=Math.round(DUR*10)/10;render(0);
+</script>
+</body>
+</html>
